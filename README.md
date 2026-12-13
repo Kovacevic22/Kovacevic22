@@ -36,3 +36,9 @@ I'm a Full Stack Developer building web and desktop applications. Currently, I'm
 ![Vukasin's GitHub Stats](https://github-readme-stats.vercel.app/api?username=Kovacevic22&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=58A6FF&text_color=C9D1D9&icon_color=58A6FF)
 
 ![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=Kovacevic22&layout=compact&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=58A6FF&text_color=C9D1D9)
+
+---
+
+### Portfolio site
+
+Open `index.html` or serve the repository with a local static server. The server lets you test clipboard access on localhost. GitHub Actions publishes the HTML, CSS, JavaScript, fonts, images, and CV directly to Pages. Set the repository's Pages source to **GitHub Actions** when configuring deployment.

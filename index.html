@@ -1,390 +1,241 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vukasin Kovacevic | Portfolio</title>
-  <link rel="stylesheet" href="Styles/index.css" />
-  <link href="https://fonts.cdnfonts.com/css/satoshi" rel="stylesheet" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    try {
+      const theme = localStorage.getItem("portfolio-appearance");
+      if (["dark", "cyan", "light"].includes(theme)) document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="Vukašin Kovačević, software engineer in Serbia. Backend systems, APIs, and full-stack web and game projects.">
+  <title>Vukašin Kovačević — Software Engineer</title>
+  <link rel="icon" href="Images/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="Styles/index.css">
+  <script src="script.js" defer></script>
 </head>
-
 <body>
-  <div class="bg-fx" aria-hidden="true">
-    <div class="particles" id="particles"></div>
-    <span class="bg-grain"></span>
-  </div>
-  <div class="header-section">
-    <div class="top-header">
-      <div class="header-social">
-        <ul>
-          <li>
-            <a href="https://www.instagram.com/vkovacevic22/"><i class="fa-brands fa-instagram"></i></a>
-          </li>
-          <li>
-            <a href="https://github.com/Kovacevic22"><i class="fa-brands fa-github"></i></a>
-          </li>
-          <li>
-            <a href="https://www.linkedin.com/in/vkovacevic22/"><i class="fa-brands fa-linkedin-in"></i></a>
-          </li>
-        </ul>
-      </div>
-      <div class="header-contact">
-        <div class="contact-phone">
-          <p class="phone-icon"><i class="fa-solid fa-phone"></i></p>
-          <p class="phone-number">
-            <a href="tel:+381642877612">+381 64 2877612</a>
-          </p>
+  <a class="skip" href="#home">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="handle" href="#home">kovacevic22<span aria-hidden="true">_</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#architecture" data-nav="home">Profile</a>
+        <a href="#skills" data-nav="skills">Stack</a>
+        <a href="#projects" data-nav="projects">Systems</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </nav>
+      <details class="appearance" hidden>
+        <summary aria-label="Appearance" title="Appearance">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11Z"/></svg>
+        </summary>
+        <div class="appearance-menu" role="group" aria-label="Site appearance">
+          <button type="button" data-theme-choice="dark">Dark</button>
+          <button type="button" data-theme-choice="cyan">Cyan</button>
+          <button type="button" data-theme-choice="light">Light</button>
         </div>
-        <div class="contact-email">
-          <p class="email-icon"><i class="fa-solid fa-paper-plane"></i></p>
-          <p class="email">
-            <a href="mailto:vukasinkue22@gmail.com">vukasinkue22@gmail.com</a>
-          </p>
-        </div>
-        <div class="contact-adress">
-          <p class="adress-icon"><i class="fa-solid fa-location-dot"></i></p>
-          <p class="adress">
-            <a href="https://www.google.com/maps/place/Belgrade,+Serbia/" target="_blank"
-              rel="noopener noreferrer">Serbia, Belgrade 11000</a>
-          </p>
-        </div>
-      </div>
+      </details>
+      <button class="copy-button header-copy" type="button" data-copy hidden>
+        <svg aria-hidden="true"><use href="#icon-copy"></use></svg><span>Copy email</span>
+      </button>
     </div>
-    <div class="bottom-header">
-      <div class="header-logo">
-        <a href="index.html"><span>&lt;/</span>Kovac<span>&gt;</span></a>
+    <div class="mobile-progress" aria-hidden="true"><span></span></div>
+  </header>
+
+  <main class="shell layout" id="home" tabindex="-1">
+    <aside class="rail" aria-label="Section pipeline" hidden>
+      <div class="rail-track" aria-hidden="true">
+        <svg class="rail-guides" width="11" height="100%">
+          <defs><pattern id="rail-ticks" width="11" height="18" patternUnits="userSpaceOnUse"><path d="M4 9h3"/></pattern></defs>
+          <rect width="11" height="100%" fill="url(#rail-ticks)"/>
+          <line x1="10.5" x2="10.5" y2="100%"/>
+        </svg>
+        <svg class="rail-branches" width="40" height="100%">
+          <path data-branch="short"></path><path data-branch="long"></path><path data-branch="side"></path>
+          <circle r="2"></circle><circle r="2"></circle><circle r="2"></circle>
+        </svg>
+        <span class="rail-fill"></span>
+        <div class="packet">
+          <span class="packet-mark"></span>
+          <div class="readout">
+            <div><span>SECTION</span><span id="readout-stage">01/04</span></div>
+            <div><span>OFFSET</span><span id="readout-offset">0%</span></div>
+          </div>
+        </div>
       </div>
-      <div class="header-nav">
-        <ul>
-          <li>
-            <a href="#home">Home</a>
-          </li>
-          <li>
-            <a href="#about">About me</a>
-          </li>
-          <li>
-            <a href="#skills">Skills</a>
-          </li>
-          <li>
-            <a href="#projects">Projects</a>
-          </li>
-          <li>
-            <a href="#contact">Contact</a>
-          </li>
-        </ul>
-      </div>
-      <div class="header-actions">
-        <div class="theme-picker">
-          <button class="theme-toggle" id="themeToggle" aria-label="Choose color theme" aria-haspopup="true" aria-expanded="false">
-            <i class="fa-solid fa-palette"></i>
+      <nav aria-label="Pipeline stages">
+        <a class="rail-node" href="#architecture" data-node="home"><span>#01</span> INIT</a>
+        <a class="rail-node" href="#skills" data-node="skills"><span>#02</span> STACK</a>
+        <a class="rail-node" href="#projects" data-node="projects"><span>#03</span> SYSTEMS</a>
+        <a class="rail-node" href="#contact" data-node="contact"><span>#04</span> CONTACT</a>
+      </nav>
+    </aside>
+
+    <div class="content">
+      <section class="hero stage" id="architecture" data-stage="home" aria-labelledby="name">
+        <p class="availability"><span></span>Open to software engineering, backend, and full-stack roles</p>
+        <h1 id="name">Vukašin Kovačević</h1>
+        <p class="role">Software engineer <span>·</span> Backend &amp; full-stack</p>
+        <div class="hero-detail">
+          <p class="intro">I’m a final-year student at the Faculty of Organizational Sciences, University of Belgrade. I build backend systems, APIs, and web and game applications with a focus on performance and server-side validation.</p>
+          <dl class="profile-facts">
+            <div><dt>Based in</dt><dd>Belgrade / Užice, Serbia</dd></div>
+            <div><dt>Building</dt><dd>Custom multiplayer systems</dd></div>
+          </dl>
+        </div>
+        <div class="hero-links">
+          <a class="primary-link" href="#projects">View systems <span aria-hidden="true">↓</span></a>
+          <a class="outline-link" href="CV.pdf" download="Vukasin_Kovacevic_CV.pdf">Download CV <span aria-hidden="true">↗</span></a>
+          <a class="quiet-link" href="https://github.com/Kovacevic22">GitHub <span aria-hidden="true">↗</span></a>
+          <a class="quiet-link" href="https://linkedin.com/in/vkovacevic22/">LinkedIn <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section class="stage section" id="skills" data-stage="skills" aria-labelledby="stack-title">
+        <span class="stage-code" aria-hidden="true">02 / STACK</span>
+        <h2 id="stack-title">Technical stack</h2>
+        <dl class="stack-list">
+          <div><dt>Backend &amp; Systems</dt><dd><ul><li>C#</li><li>.NET 10</li><li>ASP.NET Core</li><li>EF Core</li><li>Node.js / Fastify</li><li>Lua</li></ul></dd></div>
+          <div><dt>Frontend</dt><dd><ul><li>TypeScript</li><li>React</li><li>Next.js</li><li>Tailwind CSS</li></ul></dd></div>
+          <div><dt>Data &amp; Infrastructure</dt><dd><ul><li>PostgreSQL</li><li>SQL Server</li><li>MySQL</li><li>Supabase</li><li>Docker</li><li>AWS S3</li><li>Linux</li><li>Git</li></ul></dd></div>
+        </dl>
+      </section>
+
+      <section class="stage section" id="projects" data-stage="projects" aria-labelledby="systems-title">
+        <span class="stage-code" aria-hidden="true">03 / SYSTEMS</span>
+        <div class="systems-heading">
+          <h2 id="systems-title">Selected systems</h2>
+          <label class="project-search" hidden>
+            <span class="sr-only">Filter projects</span>
+            <input type="search" placeholder="Filter projects" autocomplete="off" spellcheck="false" aria-describedby="project-count">
+            <kbd aria-hidden="true">/</kbd>
+          </label>
+          <span id="project-count" class="sr-only" role="status"></span>
+        </div>
+        <div class="systems-layout">
+          <div class="project-list">
+            <p id="project-empty" hidden>No matching projects.</p>
+            <article class="project-row" data-project="obstarace">
+              <p class="project-meta"><span>Web platform</span><time datetime="2026-03">Mar 2026</time></p>
+              <h3>ObstaRace</h3>
+              <p>Obstacle race management with a four-layer .NET API, PostgreSQL, and a React client.</p>
+              <button type="button" class="notes-button" data-notes hidden>Architecture notes <span aria-hidden="true">↗</span></button>
+              <noscript><a href="https://github.com/Kovacevic22/obstarace-aspnetcore">GitHub repository</a></noscript>
+            </article>
+            <article class="project-row" data-project="multiplayer">
+              <p class="project-meta"><span>Game server</span><time datetime="2026">2026</time></p>
+              <h3>Custom Multiplayer RP Framework</h3>
+              <p>FiveM framework with a server-authoritative economy, physical-prop inventory, and server-side validation.</p>
+              <button type="button" class="notes-button" data-notes hidden>Architecture notes <span aria-hidden="true">↗</span></button>
+            </article>
+            <article class="project-row" data-project="rental">
+              <p class="project-meta"><span>Desktop client–server</span><time datetime="2025-10">Oct 2025</time></p>
+              <h3>Apartment Rental Monitoring System</h3>
+              <p>WinForms application for managing tenants, contracts, and rental periods over raw TCP sockets.</p>
+              <button type="button" class="notes-button" data-notes hidden>Architecture notes <span aria-hidden="true">↗</span></button>
+              <noscript><a href="https://github.com/Kovacevic22/apartment-rental-system-student-project">GitHub repository</a></noscript>
+            </article>
+            <article class="project-row" data-project="countries">
+              <p class="project-meta"><span>REST API client</span><time datetime="2025-05">May 2025</time></p>
+              <h3>Countries Explorer</h3>
+              <p>React and SCSS country browser with real-time search and animated fact cards.</p>
+              <button type="button" class="notes-button" data-notes hidden>Architecture notes <span aria-hidden="true">↗</span></button>
+              <noscript><a href="https://github.com/Kovacevic22/Countries-React-App">Original GitHub link</a></noscript>
+            </article>
+            <h3 class="repo-heading">More on GitHub</h3>
+            <article class="project-row" data-project="classifier">
+              <p class="project-meta"><span>Command-line tool</span><span>C# / .NET</span></p>
+              <h4>File Classifier</h4>
+              <p>Scans a directory and sorts files into folders by extension, with confirmation before organizing them.</p>
+              <div class="project-actions">
+                <button type="button" class="notes-button" data-notes hidden>Architecture notes <span aria-hidden="true">↗</span></button>
+                <a class="notes-button" href="https://github.com/Kovacevic22/file-classifier-tool">GitHub ↗</a>
+              </div>
+            </article>
+            <article class="project-row" data-project="semaphores">
+              <p class="project-meta"><span>Concurrency exercises</span><span>C</span></p>
+              <h4>Little Book of Semaphores</h4>
+              <p>C solutions to classic concurrency problems, including dining philosophers, Santa Claus, and the sleeping barber.</p>
+              <div class="project-actions">
+                <button type="button" class="notes-button" data-notes hidden>Architecture notes <span aria-hidden="true">↗</span></button>
+                <a class="notes-button" href="https://github.com/Kovacevic22/Little-Book-of-Semaphores-C-Solutions">GitHub ↗</a>
+              </div>
+            </article>
+            <article class="project-row" data-project="react-portfolio">
+              <p class="project-meta"><span>Previous portfolio</span><span>React / SCSS</span></p>
+              <h4>Portfolio React</h4>
+              <p>Earlier responsive portfolio built with React, Vite, and SCSS.</p>
+              <div class="project-actions">
+                <button type="button" class="notes-button" data-notes hidden>Architecture notes <span aria-hidden="true">↗</span></button>
+                <a class="notes-button" href="https://github.com/Kovacevic22/Portfolio-React">GitHub ↗</a>
+              </div>
+            </article>
+            <article class="project-row" data-project="portfolio">
+              <p class="project-meta"><span>Current portfolio</span><span>HTML / CSS / JS</span></p>
+              <h4>Kovacevic22 portfolio</h4>
+              <p>This site: a static portfolio with scroll-linked navigation and interactive SVG architecture previews.</p>
+              <div class="project-actions">
+                <button type="button" class="notes-button" data-notes hidden>Architecture notes <span aria-hidden="true">↗</span></button>
+                <a class="notes-button" href="https://github.com/Kovacevic22/Kovacevic22">GitHub ↗</a>
+              </div>
+            </article>
+          </div>
+
+          <aside class="diagram" aria-labelledby="diagram-title">
+            <div class="diagram-heading"><h3 id="diagram-title">System architecture</h3><div class="diagram-controls"><button type="button" data-direction="-1" aria-label="Previous project" hidden>‹</button><span class="diagram-index" aria-hidden="true">01 / 08</span><button type="button" data-direction="1" aria-label="Next project" hidden>›</button></div></div>
+            <p class="diagram-project" aria-live="polite">ObstaRace</p>
+            <svg class="flow is-split" role="img" aria-labelledby="flow-title" viewBox="0 0 322 240">
+              <title id="flow-title">React client sends a JWT cookie to a four-layer .NET 10 API, backed by PostgreSQL and AWS S3.</title>
+              <defs><marker id="arrowhead" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="m1 1 4 2.5L1 6"/></marker></defs>
+              <path class="edge" d="M161 42v23"/><path class="edge" d="M161 101v23"/>
+              <path class="edge terminal-single" d="M161 160v37"/><path class="edge terminal-split" d="M161 160v16H78v21"/><path class="edge terminal-split" d="M161 176h83v21"/>
+              <g class="flow-node"><rect x="69.5" y="6.5" width="183" height="35"/><text x="161" y="24">React client</text></g>
+              <g class="flow-node"><rect x="69.5" y="65.5" width="183" height="35"/><text x="161" y="83">JWT / HttpOnly</text></g>
+              <g class="flow-node"><rect x="69.5" y="124.5" width="183" height="35"/><text x="161" y="142">.NET 10 · 4 layers</text></g>
+              <g class="flow-node terminal-a"><rect x="7.5" y="197.5" width="141" height="35"/><text x="78" y="215">PostgreSQL</text></g>
+              <g class="flow-node terminal-b"><rect x="173.5" y="197.5" width="141" height="35"/><text x="244" y="215">AWS S3</text></g>
+            </svg>
+          </aside>
+        </div>
+      </section>
+
+      <section class="stage section contact" id="contact" data-stage="contact" aria-labelledby="contact-title">
+        <span class="stage-code" aria-hidden="true">04 / CONTACT</span>
+        <h2 id="contact-title">Contact</h2>
+        <div class="email-line">
+          <a class="email-address" href="mailto:vukasinkue22@gmail.com">vukasinkue22@gmail.com</a>
+          <button class="copy-button" type="button" data-copy hidden>
+            <svg aria-hidden="true"><use href="#icon-copy"></use></svg><span>Copy email</span>
           </button>
-          <div class="theme-menu" id="themeMenu">
-            <button class="theme-option" data-theme="cyan" aria-label="Cyan theme">
-              <span class="swatch" style="--sw1:#194bfd;--sw2:#00d9ff;--sw3:#161515"></span>
-              Cyan
-            </button>
-            <button class="theme-option" data-theme="violet" aria-label="Violet theme">
-              <span class="swatch" style="--sw1:#7c3aed;--sw2:#ec4899;--sw3:#15121e"></span>
-              Violet
-            </button>
-            <button class="theme-option" data-theme="emerald" aria-label="Emerald theme">
-              <span class="swatch" style="--sw1:#059669;--sw2:#34d399;--sw3:#0e1712"></span>
-              Emerald
-            </button>
-            <button class="theme-option" data-theme="sunset" aria-label="Sunset theme">
-              <span class="swatch" style="--sw1:#ea580c;--sw2:#fbbf24;--sw3:#1a1210"></span>
-              Sunset
-            </button>
-            <button class="theme-option" data-theme="light" aria-label="Light theme">
-              <span class="swatch" style="--sw1:#194bfd;--sw2:#0891b2;--sw3:#f4f5fa"></span>
-              Light
-            </button>
-          </div>
         </div>
-        <button class="hamburger" id="hamburger">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </div>
+        <ul class="contact-links">
+          <li><a href="tel:+381642877612">+381 64 2877612</a></li>
+          <li><a href="https://github.com/Kovacevic22">GitHub ↗</a></li>
+          <li><a href="https://linkedin.com/in/vkovacevic22/">LinkedIn ↗</a></li>
+          <li><a href="https://www.instagram.com/vkovacevic22/">Instagram ↗</a></li>
+        </ul>
+      </section>
+      <footer class="site-footer"><small>© 2026 Vukašin Kovačević</small><a href="#home">Back to top ↑</a></footer>
     </div>
-  </div>
+  </main>
 
-  <div class="home-page-container" id="home">
-    <div class="homepage">
-      <div class="left-side">
-        <div class="hp-header">
-          <h1>SOFTWARE<br /><span>DEVELOPER</span></h1>
-        </div>
-        <img class="arrow-to-cv deco" src="Images/arrow.png" alt="" aria-hidden="true" />
-        <div class="hp-subtitle">
-          <p>Creating web & desktop applications</p>
-        </div>
-        <div class="cv-button">
-          <button id="downloadBtn">DOWNLOAD CV</button>
-        </div>
-      </div>
-      <div class="right-side">
-        <div class="image">
-          <img src="Images/homepage-image.png" alt="" />
-        </div>
-      </div>
+  <dialog id="architecture-notes" aria-labelledby="notes-title">
+    <div class="dialog-body">
+      <form method="dialog"><button class="outline-link" aria-label="Close architecture notes">Close <span aria-hidden="true">×</span></button></form>
+      <p class="stage-code">Architecture notes</p>
+      <h2 id="notes-title"></h2>
+      <p class="notes-flow"></p>
+      <ul class="notes-list"></ul>
+      <p class="source-note" hidden></p>
+      <a class="quiet-link source-link" hidden></a>
     </div>
-  </div>
-
-  <div class="about-me-container" id="about">
-    <div class="aboutme">
-      <div class="right-side">
-        <div class="image">
-          <img src="Images/aboutme-image.png" alt="" />
-        </div>
-      </div>
-      <div class="left-side">
-        <div class="ls-header-text">
-          <h2>About <span>me</span></h2>
-        </div>
-        <div class="about-text">
-          <div class="text">
-            <p>
-              Fourth-year student at the
-              <span class="highlight">Faculty of Organizational Sciences</span>, University of Belgrade. I am dedicated
-              to developing
-              <span class="highlight">practical software solutions</span>,
-              enhancing my technical skills, and collaborating on real-world
-              projects. My goal is to create
-              <span class="highlight">impactful software</span> while
-              continuously improving my expertise in development.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="skills-container" id="skills">
-    <div class="skills">
-      <img src="Images/lightbulb.png" class="lightbulb deco" alt="" aria-hidden="true" />
-      <div class="left-side">
-        <img src="Images/arrow2.png" class="arrow deco" alt="" aria-hidden="true" />
-        <div class="sk-header">
-          <h2>My <span>skills</span></h2>
-        </div>
-        <div class="ls-content">
-          <div class="skills-card">
-            <div class="skill" data-skill="C#">
-              <img src="Images/c-sharp.png" alt="C#" />
-            </div>
-            <div class="skill" data-skill="TypeScript">
-              <img src="Images/typescript.png" alt="TypeScript" />
-            </div>
-            <div class="skill" data-skill="SQL">
-              <img src="Images/sql.png" alt="SQL" />
-            </div>
-            <div class="skill" data-skill=".NET 10">
-              <img src="Images/dotnet.png" alt=".NET 10" />
-            </div>
-            <div class="skill" data-skill="Next.js">
-              <img src="Images/nextjs.png" alt="Next.js" />
-            </div>
-            <div class="skill" data-skill="Tailwind">
-              <img src="Images/tailwind.png" alt="Tailwind" />
-            </div>
-            <div class="skill" data-skill="PostgreSQL">
-              <img src="Images/postgresql.png" alt="PostgreSQL" />
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="right-side">
-        <div class="image">
-          <img src="Images/skills-image.png" alt="" />
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="projects-container" id="projects">
-    <div class="projects">
-      <div class="projects-header">
-        <h2>My <span>projects</span></h2>
-      </div>
-      <div class="projects-cards">
-        <div class="project-card">
-          <div class="project-image">
-            <img src="Images/obstarace.png" alt="ObstaRace" />
-          </div>
-          <div class="project-content">
-            <div class="project-header">
-              <h3 class="project-name">ObstaRace</h3>
-              <span class="release-date">March 2026</span>
-            </div>
-            <p class="project-description">
-              A comprehensive management system for obstacle races featuring a 4-layer architecture.
-              Includes automated email notifications, JWT security with HttpOnly cookies,
-              and AWS S3 integration for profile image storage.
-            </p>
-            <div class="project-tech">
-              <span class="tech-tag">.NET 10</span>
-              <span class="tech-tag">PostgreSQL</span>
-              <span class="tech-tag">React</span>
-              <span class="tech-tag">Tailwind</span>
-            </div>
-            <div class="project-button">
-              <a href="https://github.com/Kovacevic22/obstarace-aspnetcore" target="_blank" class="github-btn">
-                <i class="fa-brands fa-github"></i> View on GitHub
-              </a>
-            </div>
-          </div>
-        </div>
-        <div class="project-card">
-          <div class="project-image">
-            <img src="Images/apartment-rental-system.png" alt="Apartment Rental Monitoring System" />
-          </div>
-          <div class="project-content">
-            <div class="project-header">
-              <h3 class="project-name">Apartment Rental Monitoring System</h3>
-              <span class="release-date">Oct 2025</span>
-            </div>
-            <p class="project-description">
-              This project is a C# desktop client–server application for
-              monitoring and managing the apartment rental process. The
-              application allows landlords to manage tenants, contracts, and
-              rental periods.
-            </p>
-            <div class="project-tech">
-              <span class="tech-tag">C# (.NET, WinForms)</span>
-              <span class="tech-tag">Socket programming</span>
-              <span class="tech-tag">JSON serialization</span>
-              <span class="tech-tag">Microsoft SQL Server</span>
-            </div>
-            <div class="project-button">
-              <a href="https://github.com/Kovacevic22/apartment-rental-system-student-project" target="_blank"
-                class="github-btn">
-                <i class="fa-brands fa-github"></i> View on GitHub
-              </a>
-            </div>
-          </div>
-        </div>
-        <div class="project-card">
-          <div class="project-image">
-            <img src="Images/countries.png" alt="Countries React App" />
-          </div>
-          <div class="project-content">
-            <div class="project-header">
-              <h3 class="project-name">Countries React App</h3>
-              <span class="release-date">May 2025</span>
-            </div>
-            <p class="project-description">
-              A React-based web application that displays information about
-              countries worldwide. Users can search for countries, view basic
-              facts, and see a short Wikipedia description. Interactive
-              country cards feature a flip animation to reveal extra details.
-            </p>
-            <div class="project-tech">
-              <span class="tech-tag">React (Vite)</span>
-              <span class="tech-tag">SCSS</span>
-              <span class="tech-tag">Fetch API</span>
-            </div>
-            <div class="project-button">
-              <a href="https://github.com/Kovacevic22/Countries-React-App" target="_blank" class="github-btn">
-                <i class="fa-brands fa-github"></i> View on GitHub
-              </a>
-            </div>
-          </div>
-        </div>
-        <div class="project-card">
-          <div class="project-image">
-            <img src="Images/portfolio.png" alt="Portfolio React" />
-          </div>
-          <div class="project-content">
-            <div class="project-header">
-              <h3 class="project-name">Portfolio React</h3>
-              <span class="release-date">June 2025</span>
-            </div>
-            <p class="project-description">
-              A classic frontend project showcasing a sleek portfolio
-              homepage, crafted with React. Fully responsive and polished for
-              all devices.
-            </p>
-            <div class="project-tech">
-              <span class="tech-tag">React (Vite)</span>
-              <span class="tech-tag">SCSS</span>
-            </div>
-            <div class="project-button">
-              <a href="https://github.com/Kovacevic22/Portfolio-React" target="_blank" class="github-btn">
-                <i class="fa-brands fa-github"></i> View on GitHub
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="contact-container" id="contact">
-    <div class="contact">
-      <div class="contact-header">
-        <h2>Get in <span>Touch</span></h2>
-        <p class="contact-subtitle">
-          Feel free to reach out! I'm always open to discussing new projects,
-          creative ideas, or opportunities to collaborate.
-        </p>
-      </div>
-
-      <div class="contact-cards">
-        <div class="contact-card">
-          <div class="contact-icon">
-            <i class="fa-solid fa-envelope"></i>
-          </div>
-          <h3>Email</h3>
-          <a href="mailto:vukasinkue22@gmail.com">vukasinkue22@gmail.com</a>
-        </div>
-
-        <div class="contact-card">
-          <div class="contact-icon">
-            <i class="fa-brands fa-linkedin-in"></i>
-          </div>
-          <h3>LinkedIn</h3>
-          <a href="https://www.linkedin.com/in/vkovacevic22/" target="_blank">Vukasin Kovacevic</a>
-        </div>
-
-        <div class="contact-card">
-          <div class="contact-icon">
-            <i class="fa-brands fa-github"></i>
-          </div>
-          <h3>GitHub</h3>
-          <a href="https://github.com/Kovacevic22" target="_blank">Kovacevic22</a>
-        </div>
-        <div class="contact-card">
-          <div class="contact-icon">
-            <i class="fa-brands fa-instagram"></i>
-          </div>
-          <h3>Instagram</h3>
-          <a href="https://www.instagram.com/vkovacevic22/" target="_blank">@vkovacevic22</a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <footer class="footer">
-    <div class="footer-content">
-      <div class="footer-social">
-        <a href="https://github.com/Kovacevic22" target="_blank"><i class="fa-brands fa-github"></i></a>
-        <a href="https://www.linkedin.com/in/vkovacevic22/" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
-        <a href="https://www.instagram.com/vkovacevic22/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
-        <a href="mailto:vukasinkue22@gmail.com"><i class="fa-solid fa-envelope"></i></a>
-      </div>
-      <p>&copy; 2025 Vukasin Kovacevic. All rights reserved.</p>
-    </div>
-  </footer>
-
-  <button id="scrollToTop" class="scroll-to-top">
-    <i class="fa-solid fa-arrow-up"></i>
-  </button>
+  </dialog>
+  <canvas class="pointer-trail" aria-hidden="true" hidden></canvas>
+  <div class="toast" role="status" aria-live="polite"></div>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-copy" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1"/><path d="M10 3.5v-1h-7.5V10h1"/></symbol>
+  </svg>
 </body>
-<script src="https://kit.fontawesome.com/5fd44b12b5.js" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script src="script.js"></script>
-
 </html>

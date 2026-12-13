@@ -41,4 +41,4 @@ I'm a Full Stack Developer building web and desktop applications. Currently, I'm
 
 ### Portfolio site
 
-Open `index.html` or serve the repository with a local static server. The server lets you test clipboard access on localhost. GitHub Actions publishes the HTML, CSS, JavaScript, fonts, images, and CV directly to Pages. Set the repository's Pages source to **GitHub Actions** when configuring deployment.
+Open `index.html` or serve the repository with a local static server. The server lets you test clipboard access on localhost. GitHub Pages publishes this static site from the root of `main` using its built-in deployment workflow.

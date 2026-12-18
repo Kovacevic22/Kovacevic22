@@ -28,17 +28,3 @@ I'm a Full Stack Developer building web and desktop applications. Currently, I'm
 ![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=next.js&logoColor=white)
 ![Figma](https://img.shields.io/badge/Figma-F24E1E?style=flat-square&logo=figma&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-
----
-
-### GitHub Activity & Languages
-
-![Vukasin's GitHub Stats](https://github-readme-stats.vercel.app/api?username=Kovacevic22&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=58A6FF&text_color=C9D1D9&icon_color=58A6FF)
-
-![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=Kovacevic22&layout=compact&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=58A6FF&text_color=C9D1D9)
-
----
-
-### Portfolio site
-
-Open `index.html` or serve the repository with a local static server. The server lets you test clipboard access on localhost. GitHub Pages publishes this static site from the root of `main` using its built-in deployment workflow.
